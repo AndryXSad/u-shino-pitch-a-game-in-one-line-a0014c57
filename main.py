@@ -20,6 +20,8 @@ LINE = (
 
 def main() -> None:
     assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} characters"
+    assert "\n" not in LINE, "pitch must be a single line"
+    assert LINE == LINE.strip(), "pitch must not start or end with whitespace"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
